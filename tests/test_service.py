@@ -1,5 +1,6 @@
 import pandas as pd
 
+from fortunecode.ranking.filters import AboveMovingAverage
 from fortunecode.service import RankingService
 
 
@@ -59,3 +60,19 @@ def test_default_ranking_service():
     assert [s.sector_name for s in sectors] == ["Chip", "AI", "Robot"]
     assert len([x for x in stocks if x.sector_code == "885003.TI"]) == 3
     assert len(stocks) == 9
+
+
+def test_above_moving_average_grouped_by_stock_code():
+    frame = pd.DataFrame(
+        [
+            {"ts_code": "000001.SZ", "close": 10.0},
+            {"ts_code": "000001.SZ", "close": 12.0},
+            {"ts_code": "000002.SZ", "close": 1.0},
+            {"ts_code": "000002.SZ", "close": 2.0},
+        ]
+    )
+
+    picked = AboveMovingAverage(window=2)(frame)
+
+    assert list(picked["ts_code"]) == ["000001.SZ", "000002.SZ"]
+    assert list(picked["close"]) == [12.0, 2.0]

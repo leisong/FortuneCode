@@ -37,7 +37,15 @@ class AboveMovingAverage:
             return frame.copy()
 
         df = frame.copy()
-        df[f"ma_{self.window}"] = df["close"].rolling(self.window).mean()
+        if "ts_code" in df.columns:
+            df[f"ma_{self.window}"] = (
+                df.groupby("ts_code", group_keys=False)["close"]
+                .rolling(self.window)
+                .mean()
+                .reset_index(level=0, drop=True)
+            )
+        else:
+            df[f"ma_{self.window}"] = df["close"].rolling(self.window).mean()
         return df[df["close"] > df[f"ma_{self.window}"]]
 
 
