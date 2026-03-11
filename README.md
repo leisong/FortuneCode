@@ -20,6 +20,13 @@ python -m fortunecode.main
 
 ```bash
 python -m fortunecode.main --trade-date 20260102
+python -m fortunecode.main --sector-type N
+```
+
+也可用环境变量配置板块类型（默认 `I`，行业板块）：
+
+```bash
+export SECTOR_TYPE=I
 ```
 
 ## 项目结构
@@ -72,4 +79,3 @@ python -m fortunecode.main --trade-date 20260102
 - 部署：提供 Dockerfile + `docker compose`；
 - 持续集成：增加 GitHub Actions（lint + test + build）；
 - 持续交付：打包并自动发布到你的服务器或云函数。
-
