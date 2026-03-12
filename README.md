@@ -29,6 +29,40 @@ python -m fortunecode.main --sector-type N
 export SECTOR_TYPE=I
 ```
 
+## 日线选股（新策略，真实 TuShare 数据）
+
+```bash
+python -m fortunecode.daily_selector.run_live \
+  --sector-type I \
+  --lookback-days 10 \
+  --top-k 3 \
+  --top-m 3 \
+  --top-j 10 \
+  --end-date 20260311
+```
+
+结果会输出到 `outputs/daily_selector/`：
+
+- `sector_scores.csv`
+- `stock_scores.csv`
+- `final_picks.csv`
+
+## 强势板块可视化（K线 + 均线）
+
+```bash
+python -m fortunecode.daily_selector.plot_live \
+  --sector-type I \
+  --top-k 3 \
+  --lookback-days 10 \
+  --plot-history-days 40 \
+  --end-date 20260311
+```
+
+输出目录 `outputs/daily_selector/plots/` 包含：
+
+- `strong_pool_summary.csv`（最近 N 天强势板块集合、进入日期、最新涨跌幅）
+- 每个板块一张 `png` 图（K线 + MA5/MA10 + 日期 + 涨跌幅 + 板块名代码）
+
 ## 项目结构
 
 - `src/fortunecode/tushare_client.py`：TuShare 数据网关，统一封装 API。
